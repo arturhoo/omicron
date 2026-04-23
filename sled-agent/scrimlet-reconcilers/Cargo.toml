@@ -8,18 +8,31 @@ license = "MPL-2.0"
 workspace = true
 
 [dependencies]
+anyhow.workspace = true
 chrono.workspace = true
+daft.workspace = true
 dpd-client.workspace = true
+either.workspace = true
+futures.workspace = true
 gateway-client.workspace = true
 gateway-types.workspace = true
+iddqd.workspace = true
+illumos-utils.workspace = true
+macaddr.workspace = true
 mg-admin-client.workspace = true
 omicron-common.workspace = true
+omicron-uuid-kinds.workspace = true
+oxnet.workspace = true
+rdb-types.workspace = true
 reqwest.workspace = true
 sled-agent-types.workspace = true
 slog.workspace = true
 slog-error-chain.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
+
+# TODO-john FIXME
+scuffle = { git = "https://github.com/oxidecomputer/scuffle", features = ["daft"], branch = "main" }
 
 omicron-workspace-hack.workspace = true
 
@@ -30,7 +43,13 @@ gateway-messages.workspace = true
 gateway-test-utils.workspace = true
 httpmock.workspace = true
 omicron-test-utils.workspace = true
+proptest.workspace = true
+reqwest.workspace = true
 serde_json.workspace = true
+sled-agent-types = { workspace = true, features = ["testing"] }
+test-strategy.workspace = true
+
+scuffle = { git = "https://github.com/oxidecomputer/scuffle", features = ["daft", "testing"], branch = "main" }
 
 [features]
 testing = []

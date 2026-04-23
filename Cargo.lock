@@ -9184,6 +9184,7 @@ dependencies = [
  "sled-agent-measurements",
  "sled-agent-rack-setup",
  "sled-agent-resolvable-files",
+ "sled-agent-scrimlet-reconcilers",
  "sled-agent-types",
  "sled-agent-types-versions",
  "sled-diagnostics",
@@ -12944,6 +12945,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "scuffle"
+version = "0.1.0"
+source = "git+https://github.com/oxidecomputer/scuffle?branch=main#a2daeb3db6c2ea7839f0fbdfd02907d567f280f5"
+dependencies = [
+ "camino",
+ "camino-tempfile",
+ "chrono",
+ "daft",
+ "libc",
+ "libscf-sys",
+ "num-traits",
+ "oxnet",
+ "proptest",
+ "test-strategy",
+ "thiserror 2.0.18",
+]
+
+[[package]]
 name = "sec1"
 version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -13695,24 +13714,37 @@ dependencies = [
 name = "sled-agent-scrimlet-reconcilers"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "assert_matches",
  "chrono",
+ "daft",
  "dpd-client 0.1.0 (git+https://github.com/oxidecomputer/dendrite?rev=d147f0925d14ed6f00eb37cb81f3a1bcbcb3c7f3)",
  "dropshot 0.17.0",
+ "either",
+ "futures",
  "gateway-client",
  "gateway-messages",
  "gateway-test-utils",
  "gateway-types",
  "httpmock",
+ "iddqd",
+ "illumos-utils",
+ "macaddr",
  "mg-admin-client",
  "omicron-common",
  "omicron-test-utils",
+ "omicron-uuid-kinds",
  "omicron-workspace-hack",
+ "oxnet",
+ "proptest",
+ "rdb-types",
  "reqwest 0.13.2",
+ "scuffle",
  "serde_json",
  "sled-agent-types",
  "slog",
  "slog-error-chain",
+ "test-strategy",
  "thiserror 2.0.18",
  "tokio",
 ]

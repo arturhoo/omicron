@@ -11,17 +11,31 @@ use crate::switch_zone_slot::ThisSledSwitchSlot;
 use mg_admin_client::Client;
 use sled_agent_types::system_networking::SystemNetworkingConfig;
 use slog::Logger;
+use slog::info;
 use std::time::Duration;
+
+mod bfd_reconciler;
+mod bgp_reconciler;
+mod static_route_reconciler;
+
+pub use bfd_reconciler::MgdBfdOperationFailure;
+pub use bfd_reconciler::MgdBfdReconcilerStatus;
+pub use bgp_reconciler::MgdBgpReconcilerApplyResult;
+pub use bgp_reconciler::MgdBgpReconcilerStatus;
+pub use static_route_reconciler::MgdStaticRouteBulkOperationResult;
+pub use static_route_reconciler::MgdStaticRouteReconcilerStatus;
 
 #[derive(Debug, Clone)]
 pub struct MgdReconcilerStatus {
-    pub todo_status: (),
+    pub static_routes_status: MgdStaticRouteReconcilerStatus,
+    pub bgp_status: MgdBgpReconcilerStatus,
+    pub bfd_status: MgdBfdReconcilerStatus,
 }
 
 #[derive(Debug)]
 pub(crate) struct MgdReconciler {
-    _client: Client,
-    _switch_slot: ThisSledSwitchSlot,
+    client: Client,
+    switch_slot: ThisSledSwitchSlot,
 }
 
 impl Reconciler for MgdReconciler {
@@ -35,14 +49,45 @@ impl Reconciler for MgdReconciler {
         switch_slot: ThisSledSwitchSlot,
         parent_log: &Logger,
     ) -> Self {
-        Self { _client: mode.mgd_client(parent_log), _switch_slot: switch_slot }
+        Self { client: mode.mgd_client(parent_log), switch_slot }
     }
 
     async fn do_reconciliation(
         &mut self,
-        _system_networking_config: &SystemNetworkingConfig,
-        _log: &Logger,
+        system_networking_config: &SystemNetworkingConfig,
+        log: &Logger,
     ) -> Self::Status {
-        MgdReconcilerStatus { todo_status: () }
+        let static_routes_status = static_route_reconciler::reconcile(
+            &self.client,
+            &system_networking_config.rack_network_config,
+            self.switch_slot,
+            log,
+        )
+        .await;
+
+        let bgp_status = bgp_reconciler::reconcile(
+            &self.client,
+            &system_networking_config.rack_network_config,
+            self.switch_slot,
+            log,
+        )
+        .await;
+
+        let bfd_status = bfd_reconciler::reconcile(
+            &self.client,
+            &system_networking_config.rack_network_config,
+            self.switch_slot,
+            log,
+        )
+        .await;
+
+        info!(
+            log, "mgd reconciliation completed";
+            &static_routes_status,
+            &bgp_status,
+            &bfd_status,
+        );
+
+        MgdReconcilerStatus { static_routes_status, bgp_status, bfd_status }
     }
 }
