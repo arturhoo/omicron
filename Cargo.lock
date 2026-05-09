@@ -2127,13 +2127,13 @@ dependencies = [
 [[package]]
 name = "crucible-agent-client"
 version = "0.0.1"
-source = "git+https://github.com/oxidecomputer/crucible?rev=6cc3f707fbdd9bad6449d76c2c33c55118f71617#6cc3f707fbdd9bad6449d76c2c33c55118f71617"
+source = "git+https://github.com/oxidecomputer/crucible?rev=ec8a01a907562999a72427b42f29fc932dcce07b#ec8a01a907562999a72427b42f29fc932dcce07b"
 dependencies = [
  "anyhow",
  "chrono",
  "crucible-workspace-hack",
  "percent-encoding",
- "progenitor 0.13.0",
+ "progenitor 0.14.0",
  "reqwest 0.13.2",
  "schemars 0.8.22",
  "serde",
@@ -2156,7 +2156,7 @@ dependencies = [
 [[package]]
 name = "crucible-common"
 version = "0.0.1"
-source = "git+https://github.com/oxidecomputer/crucible?rev=6cc3f707fbdd9bad6449d76c2c33c55118f71617#6cc3f707fbdd9bad6449d76c2c33c55118f71617"
+source = "git+https://github.com/oxidecomputer/crucible?rev=ec8a01a907562999a72427b42f29fc932dcce07b#ec8a01a907562999a72427b42f29fc932dcce07b"
 dependencies = [
  "anyhow",
  "atty",
@@ -2186,13 +2186,13 @@ dependencies = [
 [[package]]
 name = "crucible-pantry-client"
 version = "0.0.1"
-source = "git+https://github.com/oxidecomputer/crucible?rev=6cc3f707fbdd9bad6449d76c2c33c55118f71617#6cc3f707fbdd9bad6449d76c2c33c55118f71617"
+source = "git+https://github.com/oxidecomputer/crucible?rev=ec8a01a907562999a72427b42f29fc932dcce07b#ec8a01a907562999a72427b42f29fc932dcce07b"
 dependencies = [
  "anyhow",
  "chrono",
  "crucible-workspace-hack",
  "percent-encoding",
- "progenitor 0.13.0",
+ "progenitor 0.14.0",
  "reqwest 0.13.2",
  "schemars 0.8.22",
  "serde",
@@ -2203,7 +2203,7 @@ dependencies = [
 [[package]]
 name = "crucible-smf"
 version = "0.0.0"
-source = "git+https://github.com/oxidecomputer/crucible?rev=6cc3f707fbdd9bad6449d76c2c33c55118f71617#6cc3f707fbdd9bad6449d76c2c33c55118f71617"
+source = "git+https://github.com/oxidecomputer/crucible?rev=ec8a01a907562999a72427b42f29fc932dcce07b#ec8a01a907562999a72427b42f29fc932dcce07b"
 dependencies = [
  "crucible-workspace-hack",
  "libc",
