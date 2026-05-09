@@ -624,10 +624,10 @@ only_for_targets.image = "standard"
 # 3. Use source.type = "manual" instead of "prebuilt"
 source.type = "prebuilt"
 source.repo = "crucible"
-source.commit = "6cc3f707fbdd9bad6449d76c2c33c55118f71617"
+source.commit = "ec8a01a907562999a72427b42f29fc932dcce07b"
 # The SHA256 digest is automatically posted to:
 # https://buildomat.eng.oxide.computer/public/file/oxidecomputer/crucible/image/<commit>/crucible.sha256.txt
-source.sha256 = "ec6c18793233c6e74fa0b1745ea32dc90ac738b602b1d7154bd5d1f244ba1596"
+source.sha256 = "bfc8a8d50d469fb996d80fed540b89247c74d7e73a6efea82dbaa1994f00caa9"
 output.type = "zone"
 output.intermediate_only = true
 
@@ -636,10 +636,10 @@ service_name = "crucible_pantry_prebuilt"
 only_for_targets.image = "standard"
 source.type = "prebuilt"
 source.repo = "crucible"
-source.commit = "6cc3f707fbdd9bad6449d76c2c33c55118f71617"
+source.commit = "ec8a01a907562999a72427b42f29fc932dcce07b"
 # The SHA256 digest is automatically posted to:
 # https://buildomat.eng.oxide.computer/public/file/oxidecomputer/crucible/image/<commit>/crucible-pantry.sha256.txt
-source.sha256 = "cc967b159e76096ef6bd9bff3b94c63afb8cef3f1f1adda5f966f1c3ba05b3ae"
+source.sha256 = "72026ca822074f6962e380413ec5de3854458ce56a2a30338d0d53877289cefa"
 output.type = "zone"
 output.intermediate_only = true
 
@@ -653,10 +653,10 @@ service_name = "crucible_utils"
 only_for_targets.image = "standard"
 source.type = "prebuilt"
 source.repo = "crucible"
-source.commit = "6cc3f707fbdd9bad6449d76c2c33c55118f71617"
+source.commit = "ec8a01a907562999a72427b42f29fc932dcce07b"
 # The SHA256 digest is automatically posted to:
 # https://buildomat.eng.oxide.computer/public/file/oxidecomputer/crucible/image/<commit>/crucible-utils.sha256.txt
-source.sha256 = "db47a09be31a534c41bef275b3c0229e75097e0f870c1eee6fe507f2dd01eb3e"
+source.sha256 = "72520bb2acd9bf9ff7bb6a06f2d914563699a0152c108789e211508f63b8b6a1"
 output.type = "tarball"
 
 # Refer to
